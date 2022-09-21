@@ -18,6 +18,11 @@ public class Proceso {
     public Proceso() {
     }
 
+    public Proceso(int id_proceso, String cadena_ejecucion) {
+        this.id_proceso = id_proceso;
+        this.cadena_ejecucion = cadena_ejecucion;
+    }
+
     public int getId_proceso() {
         return id_proceso;
     }
@@ -32,6 +37,11 @@ public class Proceso {
 
     public void setCadena_ejecucion(String cadena_ejecucion) {
         this.cadena_ejecucion = cadena_ejecucion;
+    }
+
+    @Override
+    public String toString() {
+        return "Proceso{" + "id_proceso=" + id_proceso + ", cadena_ejecucion=" + cadena_ejecucion + '}'+"\n";
     }
     
     
