@@ -46,8 +46,8 @@ public class Simulador {
     public String cargarURL(String enlace){      
         String listaProcesos = "";
         //String procesos;
-        String enlacee="https://madarme.co/persistencia/process.txt";
-        String url= enlacee;
+        //String enlacee="https://madarme.co/persistencia/process.txt";
+        String url= enlace;
         String comp= "R";
         ArchivoLeerURL file=new ArchivoLeerURL(url);
         Object v[]=file.leerArchivo();
@@ -354,7 +354,7 @@ public class Simulador {
         
         
         maxColu = cont3+1;
-        System.out.println("NO SE QUE TIENE ESTE MAXCOLU "+maxColu);
+        //System.out.println("NO SE QUE TIENE ESTE MAXCOLU "+maxColu);
         System.out.println("FIN DEL METODO PROCESAR URL");
         System.out.println("    ");
         
