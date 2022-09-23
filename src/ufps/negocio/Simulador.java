@@ -39,15 +39,21 @@ public class Simulador {
     int maxColu = 0;
     int filFin = 0;
     int colFin = 0;
+    
+    int filFin1 = 0;
+    int colFin1 = 0;
+    int tamanio = 0;
     ArrayList<Proceso> listaEnviar=new ArrayList();//LA LISTA DE PROCESAR
     String resultadoProceso = "";
+    
+    String [][]matrix2 = new String[100][50];
     
     
     public String cargarURL(String enlace){      
         String listaProcesos = "";
         //String procesos;
-        //String enlacee="https://madarme.co/persistencia/process.txt";
-        String url= enlace;
+        String enlacee="https://madarme.co/persistencia/process.txt";
+        String url= enlacee;
         String comp= "R";
         ArchivoLeerURL file=new ArchivoLeerURL(url);
         Object v[]=file.leerArchivo();
@@ -82,7 +88,8 @@ public class Simulador {
             String s = listaOb.get(j).getCadena_ejecucion();
             String[] strArr = s.split(""); //Splitting string into individual characters
             ArrayList<String> lista = new ArrayList<String>(Arrays.asList(strArr));
-            int tamanio = lista.size();
+            //int tamanio = lista.size();
+            tamanio = lista.size();
             for( int x=0 ;x < tamanio;x++) {
                 if(x == 0 ){
                     if(lista.get(x).equals(comp) == false ){
@@ -103,12 +110,15 @@ public class Simulador {
         }
             //listaEnviar= listaOb;
             System.out.println(listaEnviar.toString());
+            
+            filFin1= tamanio +1+ tamanio;
+            
         return "Los procesos han sido cargados con exito, con la siguiente informacion: "+"\n"
                 + listaProcesos+"\n"
                 ;
     }    
     
-//////////////////////////////////////////////////////////////////////////////////////////////    
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////    
     
     /**
      * METODO DEL BOTON PROCESAR
@@ -220,6 +230,7 @@ public class Simulador {
                 }
             }
         }          
+        //colFin1 =       (int) (cont1 + cont2);
         
         System.out.println("MATRIZ UNIPROGRAMACION");
         System.out.println("valores introducidos en LA MATRIZ MULTIPROGRAMACION:");//MUESTRA LA MATRIZ MULTIPROGRAMACION
@@ -340,13 +351,14 @@ public class Simulador {
         
         System.out.println("AQUI EMPIEZAN LAS DOS MATRICES JUNTAS");
         colFin = maxColu;
-        System.out.println("FILAS "+auxFil +" COLUMNAS "+maxColu);
+        System.out.println("FILAS "+auxFil +" COLUMNAS "+maxColu);  filFin1=auxFil;  colFin1 = maxColu;
         for (int i = 0; i < auxFil ; i++) { 
             for (int j = 0; j < maxColu; j++) {      
                 if(matriT[i][j] != "R" && matriT[i][j] != "I"){
                     matriT[i][j] ="-";
                 }
                     //matriT[i][j] = matriz[i][j]; 
+                    matrix2[i][j] = matriT[i][j]; 
                     System.out.print(matriT[i][j]);
             }
             System.out.println();
@@ -371,248 +383,8 @@ public class Simulador {
      * @return 
      */
     public String[][] pasarMatriz(){      
-                        System.out.println("INICIO DEL METODO PASAR MATRIZ");
-                        System.out.println("    ");
-                        System.out.println(listaEnviar.toString());
-
-            listaObjetos= listaEnviar;
-            //System.out.println(listaObjetos.toString());
-            listaOb = listaEnviar;
-            //System.out.println(listaOb.toString());
-        /**
-         * FOR QUE REVISA EL CONTENIDO DE LOS PROCESOS DE FORMA UNIPROGRAMACION
-         */   
-        System.out.println("PARTE UNIPROGRAMACION");
-        int arrayR[];
-        arrayR = new int[listaObjetos.size()];
-        int arrayI[];
-        arrayI = new int[listaObjetos.size()];
-        float cont1 = 0;
-        float cont2 = 0;
-        int cont3 = 0;
-        float porcen1 = 0;
-                
-            
-        for( int j=0;j<listaObjetos.size();j++) {
-                        //System.out.println("for de objetos "+listaObjetos.get(j).getCadena_ejecucion());
-            int cantR = 0;
-            int cantI = 0;  
-                            //System.out.println(cadenas.get(j));
-            String s = listaObjetos.get(j).getCadena_ejecucion();
-                            //System.out.println("este es "+s);
-            String[] strArr = s.split(""); //Splitting string into individual characters
-            ArrayList<String> lista = new ArrayList<String>(Arrays.asList(strArr));
-            int tamanio = lista.size();
-            for( int x=0 ;x < tamanio;x++) {
-                if(lista.get(x).equals("R") == true ){
-                    cantR=cantR+1;
-                }else{
-                    cantI=cantI+1;
-                }           
-            }
-            arrayR[j]=cantR;
-            arrayI[j]=cantI;
-        }
         
-        resultadoProceso= resultadoProceso + "%CPU Uniprogramming: (";
-        for(int i=0;i<arrayR.length;i++){
-            if(i < (arrayR.length-1)){
-                resultadoProceso= resultadoProceso + arrayR[i]+"+";
-            }else{
-                resultadoProceso= resultadoProceso + arrayR[i]+") / "; 
-            }            
-            cont1 = cont1 + arrayR[i];
-        }
-        cont2 = cont2 + cont1;
-        resultadoProceso= resultadoProceso + "((";
-        for(int i=0;i<arrayR.length;i++){
-            resultadoProceso= resultadoProceso + arrayR[i]+"+";   
-        }        
-        for(int i=0;i<arrayI.length;i++){
-            if(i < (arrayI.length-1)){
-                resultadoProceso= resultadoProceso + arrayI[i]+"+";
-            }else{
-                resultadoProceso= resultadoProceso + arrayI[i]+") = "; 
-            }   
-            cont2 = cont2 + arrayI[i];
-        }        
-        cont3 = (int) cont2;
-        maxColu = cont3;
-        porcen1 = (cont1/cont2)*100;
-        resultadoProceso= resultadoProceso + "("+cont1+"/"+cont2+")= "+porcen1+"%";
-        //System.out.println("The String is: " + s);
-        //System.out.print("The ArrayList is: " + list);
-        
-        ////////////////////MATRIZ DEL UNIPROGRAMACION///////////////
-        String [][]matriz = new String[listaObjetos.size()][cont3+1];
-        int colu = 0;
-        for( int j=0;j<listaObjetos.size();j++) {
-            String s = listaObjetos.get(j).getCadena_ejecucion();
-                                    System.out.println("El objeto numero  "+j+" contiene "+s);
-            String[] strArr = s.split(""); //Splitting string into individual characters
-            ArrayList<String> lista = new ArrayList<String>(Arrays.asList(strArr));
-            int tamanio = lista.size();
-            for( int x=0 ;x < tamanio;x++) {
-                                        //System.out.println("SE ESTA COMPARANDO "+lista.get(x));
-                if(lista.get(x).equals("R") == true ){
-                    matriz[j][colu] = "R";
-                    colu = colu+1;
-                }else
-                if(lista.get(x).equals("I") == true ){
-                    matriz[j][colu] = "I";
-                    colu = colu+1;
-                }else{
-                    matriz[j][colu] = "-";
-                }           
-            }
-        }
-        
-        for (int i = 0; i < listaObjetos.size(); i++) { 
-            for (int j = 0; j < (cont3+1); j++) {
-                //System.out.print(matrix[i][j] + " ");
-                if(matriz[i][j] != "R" && matriz[i][j] != "I"){
-                    matriz[i][j] ="-";
-                }
-            }
-        }          
-        
-        System.out.println("MATRIZ UNIPROGRAMACION");
-        System.out.println("valores introducidos en LA MATRIZ MULTIPROGRAMACION:");//MUESTRA LA MATRIZ MULTIPROGRAMACION
-        for (int i = 0; i < listaObjetos.size(); i++) { 
-            for (int j = 0; j < (cont3+1); j++) {
-                System.out.print(matriz[i][j] + " ");
-            }
-            System.out.println();
-        }        
-///////////////////////////////////////////////////////////////////////////////////////////////        
-        /*
-            PARTE MULTIPROGRAMACION
-        */
-                //System.out.println("PARTE MULTIPROGRAMACION");
-        ///////////////////MATRIZ MULTIPROGRAMACION/////////////
-        
-        String [][]matrix = new String[listaOb.size()][cont3+1];
-        int fila = 0;
-        int columna = -1;
-        int contadorBorrador= 0;
-        int contadorVacio = listaOb.size() *2;
-                
-        String contiene = "";
-        //while(listaObjetos.isEmpty() != true){
-        while(contadorBorrador <= contadorVacio){
-            for( int j=0;j<listaObjetos.size();j++) {
-                if(listaObjetos.get(j).getCadena_ejecucion().contains("R") == true || listaObjetos.get(j).getCadena_ejecucion().contains("I") == true){
-                                    //System.out.println("SI contiene R o I "+listaObjetos.get(j).getCadena_ejecucion());
-                    String nuevaCadena= "";
-                    String s = listaObjetos.get(j).getCadena_ejecucion();
-                                    //System.out.println("El objeto numero  "+j+" contiene "+s);
-                    String[] strArr = s.split(""); //Splitting string into individual characters
-                    ArrayList<String> lista = new ArrayList<String>(Arrays.asList(strArr));
-
-                    //int tamanio = lista.size();
-                    int aux = 0;
-
-                    if(lista.get(aux).equals("R") == true){
-                        columna = columna+1;
-                        matrix[j][columna] = "R";
-                    }
-                    if(lista.get(aux).equals("I") == true && j== (listaObjetos.size() -1) ){
-                        
-                        matrix[j][columna] = "I";
-                        
-                    }
-                    if(lista.get(aux).equals("I") == true && j<(listaObjetos.size() -1)) {
-                        matrix[j][columna] = "I";
-                    }
-
-                    int tamanio = lista.size();
-                    for( int x=1 ;x < tamanio;x++) {
-                        if(lista.get(x).equals("R") == true ){
-                            nuevaCadena=nuevaCadena+"R";
-                        }
-                        if(lista.get(x).equals("I") == true ){
-                            nuevaCadena=nuevaCadena+"I";
-                        }           
-                    }           
-                                        //System.out.println("LA NUEVA CADENA DE "+j+ " ES "+nuevaCadena);
-                    listaObjetos.get(j).setCadena_ejecucion(nuevaCadena);                   
-                }else{//IF QUE REVISA R - I
-                
-                                        //System.out.println("BORRADOR "+ contadorBorrador+" VACIO "+ contadorVacio);
-                    contadorBorrador = contadorBorrador + 1 ;
-                }
-            } //FIN DEL FOR QUE DIVIDE PROCESO
-        }//FIN DEL WHILE
-
-        for (int i = 0; i < listaObjetos.size(); i++) { 
-            for (int j = 0; j < (cont3+1); j++) {
-                //System.out.print(matrix[i][j] + " ");
-                if(matrix[i][j] != "R" && matrix[i][j] != "I"){
-                    matrix[i][j] ="-";
-                }
-            }
-        }   
-        
-        System.out.println("MATRIZ MULTIPROGRAMACION");
-        System.out.println("valores introducidos:");//MUESTRA LA MATRIZ MULTIPROGRAMACION
-        for (int i = 0; i < listaObjetos.size(); i++) { 
-            for (int j = 0; j < (cont3+1); j++) {
-                System.out.print(matrix[i][j] + " ");
-            }
-            System.out.println();
-        }          
-        
-////////////////////////////MATRIZ CON UNI-MULTI PROGRAMACION//////////////
-        int auxFil = 0;
-        int auxCol = 0;
-        int inicio = 0;
-        auxCol = maxColu;
-        auxFil = listaObjetos.size() + 1+ listaObjetos.size();
-        String [][]matriT = new String[auxFil][auxCol];
-                        //System.out.println("MATRIZ GRANDE FILAS "+auxFil+" COLUMNAS "+auxCol);
-                        //System.out.println("LISTA DE OBJETOS "+listaObjetos.size());
-        
-                        //System.out.println("listaObjetos "+listaObjetos.size() +" auxCol "+auxCol);
-        for (int i = 0; i < listaObjetos.size(); i++) { 
-            for (int j = 0; j < maxColu; j++) {                            
-                    matriT[i][j] = matriz[i][j]; 
-                    //System.out.print(matriT[i][j]);
-            }
-            //System.out.println();
-        }     
-        inicio= listaObjetos.size()+1;
-        int otroCon= 0;
-                            //System.out.println("-----------------------------------------------------");
-                            //System.out.println("inicio "+inicio +" fin "+ auxFil+" auxCol "+auxCol);
-        for (int i = inicio; i < auxFil; i++) { 
-            for (int j = 0; j < auxCol; j++) {
-                    matriT[i][j] = matrix[otroCon][j];    
-                    //System.out.print(matriT[i][j]);
-            }
-            otroCon= otroCon +1;
-            System.out.println();
-        }   
-        
-        System.out.println("AQUI EMPIEZAN LAS DOS MATRICES JUNTAS");
-        colFin = maxColu;
-        System.out.println("FILAS "+auxFil +" COLUMNAS "+maxColu);
-        for (int i = 0; i < auxFil ; i++) { 
-            for (int j = 0; j < maxColu; j++) {      
-                if(matriT[i][j] != "R" && matriT[i][j] != "I"){
-                    matriT[i][j] ="-";
-                }
-                    //matriT[i][j] = matriz[i][j]; 
-                    System.out.print(matriT[i][j]);
-            }
-            System.out.println();
-        }                        
-                        
-        System.out.println("FIN DEL METODO PASAR MATRIZ");
-        System.out.println("    ");
-        return matriT;
-//                return "El uso de la cpu se describe a continuacion: "+"\n"
-//                + resultadoProceso+"\n"
-//                ;
+        return matrix2;
     }    
     
     //String [][]matrix1 = new String[listaObjetos.size()][maxColu];
@@ -626,13 +398,14 @@ public class Simulador {
         
             int[] valores = new int[2];
         
-        valores[0] = filFin;   // Integer
-        valores[1] = colFin; // Double
+        valores[0] = filFin1;   // Integer
+        valores[1] = colFin1; // Double
         
         return valores;
     }    
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////            
     public void imprimirPDF(String[][] matrix, int fila , int colu) throws FileNotFoundException, DocumentException {
+        System.out.println("");
         System.out.println("AQUI EMPIEZA EL METODO IMPRIMIR");
             int fil = 0 ;
             int col = 0 ;  
@@ -670,8 +443,8 @@ public class Simulador {
             for (int j = 0; j < col; j++) {      
                     //matriT[i][j] = matriz[i][j]; 
                     //System.out.println(" EN LA CELDA HAY "+matrii[i][j]);
-                    //contenido = matrii[i][j];
-                    //tabla.addCell(contenido);
+                    contenido = matrii[i][j];
+                    tabla.addCell(contenido);
                     System.out.print(matrii[i][j]);
             }
             System.out.println();
