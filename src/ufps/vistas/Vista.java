@@ -261,30 +261,20 @@ public class Vista extends javax.swing.JFrame {
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         try {
             // TODO add your handling code here:
+            
             int fil = 0;
             int col = 0;
             int[] valores = new int[2];
-            
-            //sim.cargarURL(enlace);
-            //String url = jTextField1.getText();
-            //sim.cargarURL(url);
             
             valores = sim.pasarValores();
             fil = valores[0];
             col = valores[1];
             System.out.println("FILAS "+fil +" COLUMNAS "+col);
             
-            //String url = jTextField1.getText();
-            //sim.cargarURL(url);
-            
             String [][]matriP= new String[fil][col];
             matriP = sim.pasarMatriz();
         for (int i = 0; i < fil ; i++) { 
             for (int j = 0; j < col; j++) {      
-                    //matriT[i][j] = matriz[i][j]; 
-                    //System.out.println(" EN LA CELDA HAY "+matrii[i][j]);
-                    //contenido = matrii[i][j];
-                    //tabla.addCell(contenido);
                     System.out.print(matriP[i][j]);
             }
             System.out.println();
