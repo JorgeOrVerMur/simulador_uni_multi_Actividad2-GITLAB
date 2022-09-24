@@ -529,13 +529,46 @@ public class Simulador {
         // Creamos una tabla
         
         PdfPTable tabla = new PdfPTable(col);
+        String posicion = "";
+        for(int i = 0; i < col ; i++){
+            posicion = ""+(i+1);
+                      PdfPCell cell = new PdfPCell(new Paragraph(posicion)); 
+            //cell.setColspan(2); // colspan 
+            //cell.setHorizontalAlignment(Element.ALIGN_CENTER); 
+            cell.setBackgroundColor(BaseColor.WHITE); 
+            tabla.addCell(cell);    
+        }
         
         for (int i = 0; i < fil ; i++) { 
             for (int j = 0; j < col; j++) {      
                     //matriT[i][j] = matriz[i][j]; 
                     //System.out.println(" EN LA CELDA HAY "+matrii[i][j]);
+                        
                     contenido = matrii[i][j];
-                    tabla.addCell(contenido);
+                    if(contenido.equals("R")){
+                        PdfPCell cell = new PdfPCell(new Paragraph(contenido)); 
+            //cell.setColspan(2); // colspan 
+            //cell.setHorizontalAlignment(Element.ALIGN_CENTER); 
+            cell.setBackgroundColor(BaseColor.GREEN); 
+            tabla.addCell(cell);   
+                    }else
+                    if(contenido.equals("I")){
+                        PdfPCell cell = new PdfPCell(new Paragraph(contenido)); 
+            //cell.setColspan(2); // colspan 
+            //cell.setHorizontalAlignment(Element.ALIGN_CENTER); 
+            cell.setBackgroundColor(BaseColor.YELLOW); 
+            tabla.addCell(cell);   
+                    }else
+                    if(contenido.equals("-")){
+                        PdfPCell cell = new PdfPCell(new Paragraph(contenido)); 
+            //cell.setColspan(2); // colspan 
+            //cell.setHorizontalAlignment(Element.ALIGN_CENTER); 
+            cell.setBackgroundColor(BaseColor.WHITE); 
+            tabla.addCell(cell);   
+                    }
+                  
+                    
+                    //tabla.addCell(contenido);
                     System.out.print(matrii[i][j]);
             }
             System.out.println();
