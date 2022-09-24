@@ -279,8 +279,9 @@ public class Vista extends javax.swing.JFrame {
             }
             System.out.println();
         }              
-            
-            sim.imprimirPDF(matriP, fil , col);
+            String resp = "";
+            resp = sim.imprimirPDF(matriP, fil , col);
+            jTextArea1.setText(resp);
         } catch (FileNotFoundException ex) {
             Logger.getLogger(Vista.class.getName()).log(Level.SEVERE, null, ex);
         } catch (DocumentException ex) {

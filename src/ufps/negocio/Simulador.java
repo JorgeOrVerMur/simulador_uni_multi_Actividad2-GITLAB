@@ -256,6 +256,7 @@ public class Simulador {
         String contiene = "";
         int otroContador = 0;
         int diferenciador = -1;
+        int auxDiferenciador = 0;
         
         //while(listaObjetos.isEmpty() != true){
         while(contadorBorrador <= contadorVacio){
@@ -263,9 +264,11 @@ public class Simulador {
             System.out.println("CONTADORBORRADOR "+contadorBorrador+" contadorVacio "+contadorVacio);
             System.out.println(" ");
             System.out.println(listaObjetos.toString());
-            for( int j=0;j<listaObjetos.size();j++) {
-                if(diferenciador != j){
-                   columna = coluR ; 
+            for( int j=0;j<listaObjetos.size();j++) {                
+                columna = coluR ; 
+                
+                if(diferenciador == j){
+                   columna = auxDiferenciador ;
                 }
                 //columna = coluR ;
     //int aux = 0;
@@ -346,7 +349,8 @@ public class Simulador {
                     
                     
                                         System.out.println("LA NUEVA CADENA DE "+j+ " ES "+nuevaCadena);
-                    listaObjetos.get(j).setCadena_ejecucion(nuevaCadena);                   
+                    listaObjetos.get(j).setCadena_ejecucion(nuevaCadena);  
+                    auxDiferenciador= columna;
                 }else{//IF QUE REVISA R - I                
                                         //System.out.println("BORRADOR "+ contadorBorrador+" VACIO "+ contadorVacio);
                     //listaObjetos.remove(j);
@@ -371,6 +375,39 @@ public class Simulador {
             }
             System.out.println();
         }                  
+        
+        int totalOcupado = 0;
+        for (int j = 0; j < (cont3+1); j++) {
+            for (int i = 0; i < listaObjetos.size(); i++) { 
+                //System.out.print(matrix[i][j] + " ");                
+                if(matrix[i][j] == "R" || matrix[i][j] == "R"){
+                    totalOcupado = totalOcupado+1;
+                }
+            }
+            //System.out.println();
+        }
+        
+        resultadoProceso= resultadoProceso +"\n"+ "%CPU Multiprogramming: (";
+        for(int i=0;i<arrayR.length;i++){
+            if(i < (arrayR.length-1)){
+                resultadoProceso= resultadoProceso + arrayR[i]+"+";
+            }else{
+                resultadoProceso= resultadoProceso + arrayR[i]+") / ("; 
+            }            
+            //cont1 = cont1 + arrayR[i];
+        }        
+        for(int i=0;i<arrayR.length;i++){
+            if(i < (arrayR.length-1)){
+                resultadoProceso= resultadoProceso + arrayR[i]+"+";
+            }else{
+                resultadoProceso= resultadoProceso + arrayR[i]+") = "; 
+            }            
+            //cont1 = cont1 + arrayR[i];
+        }         
+        float porcen2 = 0;
+        porcen2 = (cont1/cont1)*100;
+       resultadoProceso= resultadoProceso + "("+cont1+"/"+cont1+")= "+porcen2+"%";
+        
 ////////////////////////////MATRIZ CON UNI-MULTI PROGRAMACION//////////////
         int auxFil = 0;
         int auxCol = 0;
@@ -456,9 +493,11 @@ public class Simulador {
         return valores;
     }    
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////            
-    public void imprimirPDF(String[][] matrix, int fila , int colu) throws FileNotFoundException, DocumentException {
+    public String imprimirPDF(String[][] matrix, int fila , int colu) throws FileNotFoundException, DocumentException {
                             //System.out.println("");
                             //System.out.println("AQUI EMPIEZA EL METODO IMPRIMIR");
+            //String textoImprimir = "";
+                            
             int fil = 0 ;
             int col = 0 ;              
             String contenido = "";
@@ -505,6 +544,7 @@ public class Simulador {
         // Se cierra el documento
         documento.close();
 
+        return "El archivo pdf con las respuestas fue creaado en:"+"\n"+"src\\pdf//respuestas.pdf";
     }
 }
 
