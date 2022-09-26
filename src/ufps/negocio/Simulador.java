@@ -52,8 +52,8 @@ public class Simulador {
     public String cargarURL(String enlace){      
         String listaProcesos = "";
         //String procesos;
-        String enlacee="https://madarme.co/persistencia/process.txt";
-        String url= enlacee;
+        //String enlacee="https://madarme.co/persistencia/process.txt";
+        String url= enlace;
         String comp= "R";
         ArchivoLeerURL file=new ArchivoLeerURL(url);
         Object v[]=file.leerArchivo();
@@ -405,8 +405,10 @@ public class Simulador {
             //cont1 = cont1 + arrayR[i];
         }         
         float porcen2 = 0;
-        porcen2 = (cont1/cont1)*100;
-       resultadoProceso= resultadoProceso + "("+cont1+"/"+cont1+")= "+porcen2+"%";
+        int variable = 0;
+        variable =      (int) (cont1 + 1);
+        porcen2 = (cont1/variable)*100;
+       resultadoProceso= resultadoProceso + "("+cont1+"/"+variable+")= "+porcen2+"%";
         
 ////////////////////////////MATRIZ CON UNI-MULTI PROGRAMACION//////////////
         int auxFil = 0;
